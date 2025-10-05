@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Novelty Textiles – Indian Tent Manufacturer. Quality tents, airmail bags, seed packing bags, shamianas, canopies and outdoor equipment as per IS standards." />
+  <title>Novelty Textiles | Indian Tent Manufacturer</title>
+  <style>
+    :root {
+      --brand: #0b4d3a;         /* deep heritage green */
+      --brand-700: #083a2c;
+      --brand-600: #0a4333;
+      --accent: #d1a300;        /* warm gold accent */
+      --accent-700: #a88600;
+      --bg: #f7f4ed;            /* warm parchment */
+      --bg-2: #fffdf8;          /* lighter panel */
+      --text: #1c1c1c;          
+      --muted: #5f6b66;         
+      --card: #ffffff;
+      --ring: rgba(209, 163, 0, 0.35);
+      --shadow: 0 10px 25px rgba(8, 58, 44, 0.08), 0 2px 8px rgba(8, 58, 44, 0.06);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --container: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background:
+        radial-gradient(1200px 500px at 85% -10%, rgba(209, 163, 0, 0.08), transparent 60%),
+        radial-gradient(900px 400px at -5% 10%, rgba(11, 77, 58, 0.08), transparent 60%),
+        var(--bg);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+
+    /* Navbar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 253, 248, 0.8);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(8, 58, 44, 0.06);
+    }
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--brand);
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-decoration: none;
+      font-size: 1.1rem;
+      white-space: nowrap;
+    }
+    .brand-badge {
+      width: 36px; height: 36px; border-radius: 9px;
+      display: inline-grid; place-items: center;
+      color: #fff; font-weight: 900;
+      background: linear-gradient(135deg, var(--brand), var(--brand-700));
+      box-shadow: var(--shadow);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+      margin: 0; padding: 0;
+    }
+    .nav-links a {
+      --pad-x: 14px; --pad-y: 10px;
+      color: var(--brand-700);
+      text-decoration: none;
+      font-weight: 600;
+      padding: var(--pad-y) var(--pad-x);
+      border-radius: 999px;
+      position: relative;
+      transition: color .2s ease, background .2s ease, transform .2s ease;
+    }
+    .nav-links a:hover { background: rgba(11, 77, 58, 0.08); }
+    .nav-links a.active { color: var(--brand); background: rgba(209,163,0,0.12); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: 999px; border: 1px solid transparent;
+      text-decoration: none; white-space: nowrap;
+      font-weight: 700; letter-spacing: .2px;
+      transition: transform .15s ease, background .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .btn:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--ring); }
+    .btn:active { transform: translateY(1px); }
+    .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-700)); color: #1f1400; }
+    .btn.primary:hover { filter: brightness(1.05); }
+    .btn.outline { background: transparent; border-color: rgba(11, 77, 58, 0.25); color: var(--brand-700); }
+    .btn.outline:hover { border-color: var(--brand); background: rgba(11, 77, 58, 0.06); }
+    .btn.link { background: transparent; color: var(--brand); padding-left: 0; padding-right: 0; }
+
+    .nav-cta { margin-left: 8px; }
+
+    .nav-toggle { display: none; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 24px;
+      padding-block: clamp(40px, 9vw, 100px);
+    }
+    .hero-content h1 {
+      font-size: clamp(28px, 5.4vw, 52px);
+      line-height: 1.05;
+      margin: 0 0 14px 0;
+      color: var(--brand-700);
+      letter-spacing: 0.2px;
+    }
+    .hero-content p {
+      color: var(--muted);
+      font-size: clamp(14px, 2.3vw, 18px);
+      margin: 0 0 22px 0;
+      max-width: 58ch;
+    }
+    .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .hero-art {
+      position: relative; min-height: 320px; width: 100%;
+      border-radius: var(--radius);
+      background:
+        radial-gradient(80% 80% at 70% 15%, rgba(209,163,0,0.25), transparent 60%),
+        radial-gradient(75% 75% at 20% 80%, rgba(11,77,58,0.18), transparent 65%),
+        linear-gradient(145deg, #fffdf8, #f3efe5);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid rgba(11,77,58,0.10);
+    }
+    .hero-art::after {
+      /* simple tent silhouette */
+      content: "";
+      position: absolute; inset: auto 8% 10% 8%; height: 54%;
+      background:
+        linear-gradient(to top right, rgba(11,77,58,0.9), rgba(11,77,58,0.75));
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      border-radius: 6px;
+      box-shadow: 0 30px 50px rgba(11,77,58,0.25);
+    }
+
+    /* Sections */
+    .section { padding-block: clamp(36px, 7vw, 80px); }
+    .section h2 {
+      margin: 0 0 18px 0; color: var(--brand-700);
+      font-size: clamp(22px, 3.6vw, 34px);
+    }
+    .section p.lead { color: var(--muted); max-width: 70ch; }
+
+    /* Categories */
+    .category-grid {
+      --min: 260px; --gap: 16px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--min), 1fr));
+      gap: var(--gap);
+      list-style: none; padding: 0; margin: 24px 0 0 0;
+    }
+    .category-card {
+      display: grid; align-content: start; gap: 10px;
+      padding: 18px 16px;
+      background: var(--card);
+      border: 1px solid rgba(11, 77, 58, 0.10);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .category-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(8, 58, 44, 0.12), 0 3px 10px rgba(8, 58, 44, 0.08); border-color: rgba(209,163,0,0.35); }
+    .category-title { font-weight: 700; color: var(--brand-700); margin: 0; }
+    .category-meta { color: var(--muted); font-size: 0.95rem; }
+    .category-actions { margin-top: 6px; }
+
+    /* About */
+    .about-card {
+      background: var(--bg-2);
+      border: 1px solid rgba(11,77,58,0.10);
+      border-radius: var(--radius);
+      padding: clamp(16px, 3vw, 28px);
+      box-shadow: var(--shadow);
+    }
+
+    /* Contact */
+    .contact-card {
+      display: grid; gap: 10px;
+      background: var(--card);
+      border: 1px solid rgba(11,77,58,0.10);
+      border-radius: var(--radius);
+      padding: clamp(16px, 3vw, 28px);
+      box-shadow: var(--shadow);
+    }
+    address { font-style: normal; color: var(--brand-700); }
+    .contact-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid rgba(8, 58, 44, 0.08);
+      background: #fffef9;
+      color: var(--muted);
+      padding-block: 20px;
+      font-size: 0.95rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-art { min-height: 240px; order: -1; }
+    }
+    @media (max-width: 760px) {
+      .nav-toggle {
+        display: inline-grid; place-items: center; width: 44px; height: 44px;
+        border-radius: 10px; border: 1px solid rgba(11,77,58,0.18);
+        background: #fffdf8; color: var(--brand-700);
+      }
+      .nav-links { position: absolute; right: 20px; top: 70px; flex-direction: column; align-items: stretch; gap: 8px; background: #fffdf8; padding: 10px; border-radius: 12px; border: 1px solid rgba(11,77,58,0.12); box-shadow: var(--shadow); display: none; }
+      .nav-links.open { display: flex; }
+      .nav-cta { margin-left: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#categories" class="btn link" style="position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden;">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="Novelty Textiles Home">
+        <span class="brand-badge" aria-hidden="true">NT</span>
+        Novelty Textiles
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" id="navToggle">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#top">Home</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a class="btn nav-cta outline" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="home" aria-label="Hero">
+      <div class="hero-content">
+        <h1>Indian Tent Manufacturer – Novelty Textiles</h1>
+        <p>Manufacturing tents, airmail bags, seed packing bags, shamianas and specialized outdoor textiles as per IS standards for Defence, Government, and commercial applications.</p>
+        <div class="actions">
+          <a class="btn primary" href="#categories">Explore Categories</a>
+          <a class="btn outline" href="tel:+918005754731">Call 8005754731</a>
+        </div>
+      </div>
+      <div class="hero-art" role="img" aria-label="Stylized tent illustration"></div>
+    </section>
+
+    <section class="section" id="categories" aria-label="Product Categories">
+      <div class="container">
+        <h2>Product Categories</h2>
+        <p class="lead">Explore our range of tents, bags and textile products, built to last and compliant with relevant IS specifications.</p>
+        <ul class="category-grid">
+          <li class="category-card">
+            <h3 class="category-title">Inflatable Tent</h3>
+            <div class="category-actions">
+              <a class="btn link" href="#contact">Enquire →</a>
+            </div>
+          </li>
+          <li class="category-card">
+            <h3 class="category-title">Cotton and Nylon Blue Airmail Bag as per IS: 11055 / IS: 11054</h3>
+            <div class="category-actions"><a class="btn link" href="#contact">Enquire →</a></div>
+          </li>
+          <li class="category-card">
+            <h3 class="category-title">Cotton Bag (Election Commission Department) as per IS 1424</h3>
+            <div class="category-actions"><a class="btn link" href="#contact">Enquire →</a></div>
+          </li>
+          <li class="category-card">
+            <h3 class="category-title">20 Kg Capacity Cotton Cloth Bags for Seed Packing</h3>
+            <div class="category-actions"><a class="btn link" href="#contact">Enquire →</a></div>
+          </li>
+          <li class="category-card">
+            <h3 class="category-title">Cotton Cloth Bag for Seed Packing – Capacity From 0.75 Kg to 12 Kg</h3>
+            <div class="category-actions"><a class="btn link" href="#contact">Enquire →</a></div>
+          </li>
+          <li class="category-card">
+            <h3 class="category-title">Cotton or Dosuti Airmail Bag as per IS 11055</h3>
+            <div class="category-actions"><a class="btn link" href="#contact">Enquire →</a></div>
+          </li>
+          <li class="category-card">
+            <h3 class="category-title">Nylon or Tetron Airmail Bag as per IS 11054</h3>
+            <div class="category-actions"><a class="btn link" href="#contact">Enquire →</a></div>
+          </li>
+          <li class="category-card">
+            <h3 class="category-title">PVC Coated Canopy Tent Structure</h3>
+            <div class="category-actions"><a class="btn link" href="#contact">Enquire →</a></div>
+          </li>
+          <li class="category-card">
+            <h3 class="category-title">Shamianas</h3>
+            <div class="category-actions"><a class="btn link" href="#contact">Enquire →</a></div>
+          </li>
+          <li class="category-card">
+            <h3 class="category-title">Shouldary Double Fly Tent</h3>
+            <div class="category-actions"><a class="btn link" href="#contact">Enquire →</a></div>
+          </li>
+          <li class="category-card">
+            <h3 class="category-title">Tent Extendable Frame Supported 4M and 2M Complete with Accessories (V2)</h3>
+            <div class="category-actions"><a class="btn link" href="#contact">Enquire →</a></div>
+          </li>
+          <li class="category-card">
+            <h3 class="category-title">Tent Extendable Frame Supported With Mild Steel Joints and Flooring TPO</h3>
+            <div class="category-actions"><a class="btn link" href="#contact">Enquire →</a></div>
+          </li>
+          <li class="category-card">
+            <h3 class="category-title">Tent Glacier 10–12 Men Complete (Textile Decking) (Defence)</h3>
+            <div class="category-actions"><a class="btn link" href="#contact">Enquire →</a></div>
+          </li>
+          <li class="category-card">
+            <h3 class="category-title">Tent Arctic Camping and Outdoor Equipment</h3>
+            <div class="category-actions"><a class="btn link" href="#contact">Enquire →</a></div>
+          </li>
+          <li class="category-card">
+            <h3 class="category-title">Flexi Tent</h3>
+            <div class="category-actions"><a class="btn link" href="#contact">Enquire →</a></div>
+          </li>
+          <li class="category-card">
+            <h3 class="category-title">DW Jute Tarpaulin Bags – National Seed Corporation</h3>
+            <div class="category-actions"><a class="btn link" href="#contact">Enquire →</a></div>
+          </li>
+          <li class="category-card">
+            <h3 class="category-title">Knotted Carpeting as per IS 14566</h3>
+            <div class="category-actions"><a class="btn link" href="#contact">Enquire →</a></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-label="About Novelty Textiles">
+      <div class="container">
+        <h2>About Us</h2>
+        <div class="about-card">
+          <p class="lead">Novelty Textiles specializes in canvas tents, specialized tents for Defence and outdoor use, airmail bags, and agricultural seed packing solutions. We work to Indian Standards (IS) and deliver robust, field-tested textile products.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-label="Contact Novelty Textiles">
+      <div class="container">
+        <h2>Contact</h2>
+        <div class="contact-card">
+          <address>
+            <strong>Address:</strong>
+            PLOT NO 4, FIROZ NAGAR, FIROZNAGAR, BEAWAR, Ajmer, RAJASTHAN - 305901
+            <br />
+            <strong>Phone:</strong> <a href="tel:+918005754731">8005754731</a>
+            <br />
+            <strong>Email:</strong> <a href="mailto:empkhalid@rediffmail.com">empkhalid@rediffmail.com</a>
+            <br />
+            <strong>Website:</strong> <a href="https://indiantentmanufacturer.com/" target="_blank" rel="noopener">indiantentmanufacturer.com</a>
+          </address>
+          <div class="contact-actions">
+            <a class="btn primary" href="tel:+918005754731" aria-label="Call 8005754731">Call Now</a>
+            <a class="btn outline" href="mailto:empkhalid@rediffmail.com" aria-label="Email empkhalid@rediffmail.com">Email Us</a>
+            <a class="btn link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=PLOT+NO+4%2C+FIROZ+NAGAR%2C+FIROZNAGAR%2C+BEAWAR%2C+Ajmer%2C+RAJASTHAN+-305901">View on Map →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2025 Novelty Textiles. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const navToggle = document.getElementById('navToggle');
+      const navLinks = document.getElementById('navLinks');
+      if (navToggle && navLinks) {
+        navToggle.addEventListener('click', () => {
+          const open = navLinks.classList.toggle('open');
+          navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      }
+      // Active link on scroll
+      const anchors = Array.from(document.querySelectorAll('.nav-links a'));
+      const sections = anchors.map(a => {
+        const id = a.getAttribute('href') || '';
+        try { return document.querySelector(id); } catch { return null; }
+      });
+      const onScroll = () => {
+        const pos = window.scrollY + 120; // offset for sticky header
+        anchors.forEach((a, i) => a.classList.remove('active'));
+        sections.forEach((sec, i) => {
+          if (!sec) return;
+          const top = sec.offsetTop; const bottom = top + sec.offsetHeight;
+          if (pos >= top && pos < bottom) { anchors[i]?.classList.add('active'); }
+        });
+      };
+      document.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+</body>
+</html>
